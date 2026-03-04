@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_import_export_root"
+              name="Import/Export"
+              sequence="90"
+              web_icon="import_export_history,static/src/img/icon.png"
+              groups="base.group_user"/>
+
+    <menuitem id="menu_import_export_import"
+              name="Import"
+              parent="menu_import_export_root"
+              sequence="10"/>
+
+    <menuitem id="menu_import_history"
+              name="Import History"
+              parent="menu_import_export_import"
+              action="action_import_history"
+              sequence="10"/>
+
+    <menuitem id="menu_import_profiles"
+              name="Saved Profiles"
+              parent="menu_import_export_import"
+              action="action_import_profile"
+              sequence="20"/>
+
+    <menuitem id="menu_import_export_export"
+              name="Export"
+              parent="menu_import_export_root"
+              sequence="20"/>
+
+    <menuitem id="menu_export_history"
+              name="Export History"
+              parent="menu_import_export_export"
+              action="action_export_history"
+              sequence="10"/>
+</odoo>

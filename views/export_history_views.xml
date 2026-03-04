@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_export_history_list" model="ir.ui.view">
+        <field name="name">import.export.export_history.list</field>
+        <field name="model">import.export.export_history</field>
+        <field name="arch" type="xml">
+            <list string="Export History">
+                <field name="name" string="Reference"/>
+                <field name="model_display_name" string="Model"/>
+                <field name="file_name"/>
+                <field name="file_format"/>
+                <field name="record_count" string="Records"/>
+                <field name="user_id"/>
+                <field name="create_date" string="Date"/>
+                <button name="action_redownload" type="object"
+                        string="Download" icon="fa-download"
+                        class="btn-secondary btn-sm"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_export_history_form" model="ir.ui.view">
+        <field name="name">import.export.export_history.form</field>
+        <field name="model">import.export.export_history</field>
+        <field name="arch" type="xml">
+            <form string="Export History">
+                <header>
+                    <button name="action_redownload" type="object"
+                            string="⬇ Download File"
+                            class="btn-primary"
+                            attrs="{'invisible': [('file_data', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Export Details">
+                            <field name="model_id" readonly="1"/>
+                            <field name="file_format" readonly="1"/>
+                            <field name="record_count" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                        <group string="File">
+                            <field name="file_name" readonly="1"/>
+                            <field name="file_data" filename="file_name" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" readonly="1" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_export_history_search" model="ir.ui.view">
+        <field name="name">import.export.export_history.search</field>
+        <field name="model">import.export.export_history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_display_name" string="Model"/>
+                <field name="user_id"/>
+                <filter string="My Exports" name="my_exports"
+                        domain="[('user_id','=',uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_model" string="Model"
+                            context="{'group_by': 'model_display_name'}"/>
+                    <filter name="group_format" string="Format"
+                            context="{'group_by': 'file_format'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_export_history" model="ir.actions.act_window">
+        <field name="name">Export History</field>
+        <field name="res_model">import.export.export_history</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_export_history_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,103 @@
+.ieh-diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+.ieh-diff-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    padding: 6px 10px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.ieh-diff-table td {
+    padding: 5px 10px;
+    border: 1px solid #dee2e6;
+    vertical-align: top;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ieh-diff-table td.ieh-field {
+    font-weight: 500;
+    background: #f8f9fa;
+    color: #495057;
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+.ieh-diff-table td.ieh-old {
+    background: #fff5f5;
+    color: #842029;
+    text-decoration: line-through;
+}
+
+.ieh-diff-table td.ieh-new {
+    background: #f0fff4;
+    color: #155724;
+    font-weight: 500;
+}
+
+/* Preview table */
+.ieh-preview-table {
+    font-size: 0.8rem;
+}
+
+.ieh-preview-table th {
+    background: #e9ecef;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ieh-preview-table td {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ieh-preview-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.o_form_view .btn-warning.o_form_button_edit {
+    margin-right: 8px;
+}
+
+.ieh-stats-block {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.ieh-stat-card {
+    min-width: 90px;
+    border-radius: 6px;
+    padding: 10px 16px;
+    text-align: center;
+    color: white;
+}
+
+.ieh-stat-card .ieh-stat-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.ieh-stat-card .ieh-stat-label {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+.ieh-stat-created { background: #198754; }
+.ieh-stat-updated { background: #0d6efd; }
+.ieh-stat-failed  { background: #dc3545; }
+.ieh-stat-total   { background: #6c757d; }

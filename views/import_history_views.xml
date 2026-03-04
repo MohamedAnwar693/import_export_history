@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_import_history_list" model="ir.ui.view">
+        <field name="name">import.export.history.list</field>
+        <field name="model">import.export.history</field>
+        <field name="arch" type="xml">
+            <list string="Import History" decoration-danger="state == 'failed'"
+                  decoration-muted="state == 'rolled_back'"
+                  decoration-success="state == 'done'">
+                <field name="name" string="Reference"/>
+                <field name="model_display_name" string="Model"/>
+                <field name="file_name"/>
+                <field name="import_type"/>
+                <field name="total_rows"/>
+                <field name="created_count" string="Created"/>
+                <field name="updated_count" string="Updated"/>
+                <field name="failed_count" string="Failed"/>
+                <field name="user_id"/>
+                <field name="create_date" string="Date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'failed'"
+                       decoration-warning="state == 'rolled_back'"
+                       decoration-info="state == 'preview'"/>
+                <field name="can_rollback" invisible="1"/>
+                <button name="action_rollback" type="object"
+                        string="Rollback" icon="fa-undo"
+                        attrs="{'invisible': [('can_rollback', '=', False)]}"
+                        class="btn-warning btn-sm"
+                        confirm="Are you sure you want to rollback this import?"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_import_history_form" model="ir.ui.view">
+        <field name="name">import.export.history.form</field>
+        <field name="model">import.export.history</field>
+        <field name="arch" type="xml">
+            <form string="Import History">
+                <header>
+                    <button name="action_rollback" type="object"
+                            string="↩ Rollback This Import"
+                            class="btn-warning"
+                            attrs="{'invisible': [('can_rollback', '=', False)]}"/>
+                    <button name="action_save_as_profile" type="object"
+                            string="💾 Save as Profile"
+                            attrs="{'invisible': [('column_mapping', '=', False)]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="preview,done,rolled_back"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_lines" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="line_count" widget="statinfo" string="Records"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert"
+                         attrs="{'invisible': [('state', '!=', 'rolled_back')]}">
+                        <strong>⚠️ This import has been rolled back</strong>
+                        <p attrs="{'invisible': [('rollback_note', '=', False)]}">
+                            Reason: <field name="rollback_note" readonly="1" class="d-inline"/>
+                        </p>
+                        <p>Rolled back by <field name="rollback_user_id" readonly="1" class="d-inline"/>
+                           on <field name="rollback_date" readonly="1" class="d-inline"/></p>
+                    </div>
+
+                    <div class="o_stat_button_box d-flex flex-wrap gap-2 mb-3">
+                        <div class="o_stat_info bg-success text-white rounded p-2 text-center" style="min-width:100px">
+                            <span class="o_stat_value"><field name="created_count" readonly="1"/></span>
+                            <span class="o_stat_text d-block">Created</span>
+                        </div>
+                        <div class="o_stat_info bg-primary text-white rounded p-2 text-center" style="min-width:100px">
+                            <span class="o_stat_value"><field name="updated_count" readonly="1"/></span>
+                            <span class="o_stat_text d-block">Updated</span>
+                        </div>
+                        <div class="o_stat_info bg-danger text-white rounded p-2 text-center" style="min-width:100px">
+                            <span class="o_stat_value"><field name="failed_count" readonly="1"/></span>
+                            <span class="o_stat_text d-block">Failed</span>
+                        </div>
+                        <div class="o_stat_info bg-secondary text-white rounded p-2 text-center" style="min-width:100px">
+                            <span class="o_stat_value"><field name="total_rows" readonly="1"/></span>
+                            <span class="o_stat_text d-block">Total Rows</span>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Import Details">
+                            <field name="model_id" readonly="1"/>
+                            <field name="import_type" readonly="1"/>
+                            <field name="profile_id" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                        <group string="File Info">
+                            <field name="file_name" readonly="1"/>
+                            <field name="file_data" filename="file_name" readonly="1"/>
+                            <field name="encoding" readonly="1"/>
+                            <field name="separator" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Timing">
+                        <group>
+                            <field name="start_time" readonly="1"/>
+                            <field name="end_time" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="duration" readonly="1" string="Duration (sec)"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Record Details" name="lines">
+                            <field name="history_line_ids" readonly="1"
+                                   decoration-danger="operation == 'error'"
+                                   decoration-success="operation == 'create'"
+                                   decoration-info="operation == 'update'"
+                                   decoration-muted="state == 'rolled_back'">
+                                <list>
+                                    <field name="row_number" string="Row #"/>
+                                    <field name="record_id" string="ID"/>
+                                    <field name="record_name" string="Name"/>
+                                    <field name="operation" widget="badge"
+                                           decoration-success="operation == 'create'"
+                                           decoration-info="operation == 'update'"
+                                           decoration-danger="operation == 'error'"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="changed_fields_display" string="Changed Fields"/>
+                                    <field name="error_message" string="Error"
+                                           attrs="{'invisible': [('operation', '!=', 'error')]}"/>
+                                    <button name="action_open_record" type="object"
+                                            string="View" icon="fa-external-link"
+                                            attrs="{'invisible': [('record_id', '=', 0)]}"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Column Mapping" name="mapping">
+                            <field name="column_mapping" readonly="1" widget="text"
+                                   placeholder="No mapping recorded"/>
+                        </page>
+                        <page string="Error Log" name="errors"
+                              attrs="{'invisible': [('error_log', '=', False)]}">
+                            <field name="error_log" readonly="1" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_import_history_line_form" model="ir.ui.view">
+        <field name="name">import.export.history.line.form</field>
+        <field name="model">import.export.history.line</field>
+        <field name="arch" type="xml">
+            <form string="Import Record Detail">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="history_id" readonly="1"/>
+                            <field name="record_id" readonly="1"/>
+                            <field name="record_name" readonly="1"/>
+                            <field name="operation" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                            <field name="row_number" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Changes">
+                        <field name="diff_display" readonly="1" nolabel="1"/>
+                    </group>
+                    <group string="Error" attrs="{'invisible': [('error_message', '=', False)]}">
+                        <field name="error_message" readonly="1" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_import_history_search" model="ir.ui.view">
+        <field name="name">import.export.history.search</field>
+        <field name="model">import.export.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Reference"/>
+                <field name="model_display_name" string="Model"/>
+                <field name="file_name"/>
+                <field name="user_id"/>
+                <filter string="Completed" name="done" domain="[('state','=','done')]"/>
+                <filter string="Rolled Back" name="rolled_back" domain="[('state','=','rolled_back')]"/>
+                <filter string="Failed" name="failed" domain="[('state','=','failed')]"/>
+                <filter string="Can Rollback" name="can_rollback" domain="[('can_rollback','=',True)]"/>
+                <separator/>
+                <filter string="My Imports" name="my_imports"
+                        domain="[('user_id','=',uid)]"/>
+                <filter string="Today" name="today"
+                        domain="[('create_date','&gt;=', (context_today()).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_model" string="Model"
+                            context="{'group_by': 'model_display_name'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_user" string="Imported By"
+                            context="{'group_by': 'user_id'}"/>
+                    <filter name="group_date" string="Date"
+                            context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_import_history" model="ir.actions.act_window">
+        <field name="name">Import History</field>
+        <field name="res_model">import.export.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_import_history_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No import history yet
+            </p>
+            <p>Use the Import Wizard to import CSV data with full history tracking and rollback support.</p>
+        </field>
+    </record>
+</odoo>

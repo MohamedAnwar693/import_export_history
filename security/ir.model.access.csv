@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_import_history_user,import.export.history user,model_import_export_history,base.group_user,1,0,1,0
+access_import_history_manager,import.export.history manager,model_import_export_history,base.group_system,1,1,1,1
+access_import_history_line_user,import.export.history.line user,model_import_export_history_line,base.group_user,1,0,1,0
+access_import_history_line_manager,import.export.history.line manager,model_import_export_history_line,base.group_system,1,1,1,1
+access_export_history_user,import.export.export_history user,model_import_export_export_history,base.group_user,1,0,1,0
+access_export_history_manager,import.export.export_history manager,model_import_export_export_history,base.group_system,1,1,1,1
+access_import_profile_user,import.export.profile user,model_import_export_profile,base.group_user,1,0,0,0
+access_import_profile_manager,import.export.profile manager,model_import_export_profile,base.group_system,1,1,1,1
+access_rollback_wizard_user,import.rollback.wizard user,model_import_rollback_wizard,base.group_user,1,1,1,1
+access_preview_wizard_user,import.preview.wizard user,model_import_preview_wizard,base.group_user,1,1,1,1

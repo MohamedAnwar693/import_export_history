@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="import_export_history.ImportHistoryPanel">
+        <div class="o_menu_sections d-none d-md-flex">
+            <div class="dropdown">
+                <button class="btn btn-sm btn-light dropdown-toggle ieh-systray-btn"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        title="Recent Imports">
+                    <i class="fa fa-history me-1"/>
+                    <span>Imports</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end ieh-history-dropdown p-2"
+                     style="min-width: 360px;">
+                    <div class="d-flex justify-content-between align-items-center px-2 mb-2">
+                        <strong>Recent Imports</strong>
+                        <a href="/odoo/import-export" class="btn btn-xs btn-link">View All</a>
+                    </div>
+                    <div t-if="state.loading" class="text-center p-3">
+                        <i class="fa fa-spinner fa-spin"/> Loading...
+                    </div>
+                    <div t-elif="state.error" class="alert alert-sm alert-warning m-2">
+                        <t t-esc="state.error"/>
+                    </div>
+                    <div t-elif="state.histories.length === 0" class="text-muted text-center p-3">
+                        No recent imports
+                    </div>
+                    <t t-else="">
+                        <t t-foreach="state.histories" t-as="h" t-key="h.id">
+                            <div class="ieh-history-item dropdown-item p-2 rounded"
+                                 style="cursor:pointer"
+                                 t-on-click="() => openHistory(h.id)">
+                                <div class="d-flex justify-content-between">
+                                    <strong t-esc="h.name"/>
+                                    <span t-att-class="getStateBadgeClass(h.state)"
+                                          t-esc="h.state"/>
+                                </div>
+                                <div class="text-muted small">
+                                    <span t-esc="h.model_display_name"/>
+                                    &amp;nbsp;·&amp;nbsp;
+                                    <span t-esc="h.created_count"/> created,
+                                    <span t-esc="h.updated_count"/> updated
+                                </div>
+                                <div t-if="h.can_rollback" class="mt-1">
+                                    <span class="badge bg-warning text-dark">
+                                        ↩ Rollback available
+                                    </span>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

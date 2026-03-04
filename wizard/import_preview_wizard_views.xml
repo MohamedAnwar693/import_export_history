@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_import_preview_wizard_form" model="ir.ui.view">
+        <field name="name">import.preview.wizard.form</field>
+        <field name="model">import.preview.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import with Preview">
+                <sheet>
+                    <div class="oe_title">
+                        <h2>📥 Import Data with History Tracking</h2>
+                        <p class="text-muted">Your import will be logged and can be rolled back if needed.</p>
+                    </div>
+
+                    <notebook>
+                        <page string="1. Setup" name="setup">
+                            <group string="Target &amp; File">
+                                <field name="model_id"/>
+                                <field name="file_data" filename="file_name" widget="binary"/>
+                                <field name="file_name" invisible="1"/>
+                            </group>
+                            <group string="File Options">
+                                <field name="encoding"/>
+                                <field name="separator"/>
+                                <field name="has_header"/>
+                            </group>
+                            <group string="Use Saved Profile (Optional)">
+                                <field name="profile_id"
+                                       attrs="{'domain': [('model_id', '=', model_id)]}"/>
+                            </group>
+                        </page>
+
+                        <page string="2. Preview" name="preview">
+                            <group string="File Preview (first 10 rows)">
+                                <field name="preview_rows" readonly="1" string="Total Rows"/>
+                                <field name="preview_html" readonly="1" nolabel="1"/>
+                            </group>
+                            <group string="Column Mapping (JSON)">
+                                <div class="col-12">
+                                    <p class="text-muted">
+                                        Map CSV columns to Odoo fields:
+                                        <code>[{"csv_column": "Full Name", "odoo_field": "name"}]</code>
+                                    </p>
+                                    <field name="column_mapping" nolabel="1" widget="text"
+                                           style="font-family: monospace; min-height: 100px;"/>
+                                </div>
+                            </group>
+                        </page>
+
+                        <page string="3. Options" name="options">
+                            <group string="Profile">
+                                <field name="save_profile"/>
+                                <field name="new_profile_name"
+                                       attrs="{'invisible': [('save_profile', '=', False)],
+                                               'required': [('save_profile', '=', True)]}"
+                                       placeholder="e.g. Monthly Contact Import"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_import" type="object"
+                            string="✅ Import Now (with History)" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_import_preview_wizard" model="ir.actions.act_window">
+        <field name="name">New Import</field>
+        <field name="res_model">import.preview.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

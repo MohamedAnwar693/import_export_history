@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rollback_wizard_form" model="ir.ui.view">
+        <field name="name">import.rollback.wizard.form</field>
+        <field name="model">import.rollback.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rollback Import">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        <h4 class="alert-heading">⚠️ You are about to rollback an import</h4>
+                        <p>This will undo all changes made by the selected import.
+                           <strong>This action cannot itself be undone.</strong></p>
+                    </div>
+
+                    <group string="Import Summary">
+                        <field name="history_id" readonly="1"/>
+                        <field name="history_name" readonly="1" string="Reference"/>
+                        <field name="model_display_name" readonly="1" string="Model"/>
+                        <field name="import_date" readonly="1"/>
+                        <field name="line_count" readonly="1" string="Total Records"/>
+                    </group>
+
+                    <group string="What Will Happen">
+                        <div class="col-12">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="card bg-danger text-white text-center p-3">
+                                        <div style="font-size: 2rem; font-weight: bold;">
+                                            <field name="records_to_delete" readonly="1" nolabel="1"/>
+                                        </div>
+                                        <div>Records will be <strong>deleted</strong></div>
+                                        <small>(were created by this import)</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card bg-warning text-dark text-center p-3">
+                                        <div style="font-size: 2rem; font-weight: bold;">
+                                            <field name="records_to_restore" readonly="1" nolabel="1"/>
+                                        </div>
+                                        <div>Records will be <strong>restored</strong></div>
+                                        <small>(updated values reverted)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </group>
+
+                    <group string="Rollback Reason (Optional)">
+                        <field name="reason" nolabel="1"
+                               placeholder="Why are you rolling back this import?"/>
+                    </group>
+
+                    <group>
+                        <field name="confirmed"
+                               string="✅ I understand this is irreversible and want to proceed"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_rollback" type="object"
+                            string="Confirm Rollback" class="btn-danger"
+                            attrs="{'invisible': [('confirmed', '=', False)]}"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rollback_wizard" model="ir.actions.act_window">
+        <field name="name">Rollback Import</field>
+        <field name="res_model">import.rollback.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
